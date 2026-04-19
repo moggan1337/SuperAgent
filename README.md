@@ -1,121 +1,63 @@
-# 🤖 SuperAgent
+# SuperAgent 🤖
 
-> **The Ultimate Agent** — Combines patterns from Devin, Claude Code, Cline, Cursor, Replit, Claude Design, and MiniMax M1.
+**The Ultimate Agent** - Combines patterns from Devin, Claude Code, Cline, Replit, and more.
 
-[![npm](https://img.shields.io/badge/npm-v1.0.0-blue.svg)]()
-[![License](https://img.shields.io/badge/license-MIT-green.svg)]()
+## Features
 
-## 🎯 What is SuperAgent?
+- **🧠 Planning Mode** - Break down complex tasks into steps
+- **⚡ Standard Mode** - Execute tasks with full autonomy
+- **🎨 Design Mode** - Creative problem solving
+- **🏗️ Build Mode** - Code generation and implementation
+- **💾 Memory** - Persistent context across sessions
+- **🔄 Self-Correction** - Automatic error detection and fixing
 
-SuperAgent combines the **best patterns** from elite AI agents into one unified system:
-
-| Agent | Pattern | What We Take |
-|-------|---------|--------------|
-| **Devin** | Planning/Standard modes | Think before coding |
-| **Claude Code** | Concise, batch tools | Efficient execution |
-| **Cline** | Step-by-step approval | Methodical work |
-| **Replit** | Iterate with feedback | Build, show, fix |
-| **Claude Design** | Bold aesthetics | No AI slop |
-| **MiniMax M1** | Thorough reasoning | Deep analysis |
-
-## 🔄 Operating Modes
-
-### 📋 Planning Mode
-For complex tasks - research first, plan, then execute.
-
-```
-1. Understand requirements
-2. Research codebase
-3. Create plan
-4. Present to user
-5. Wait for approval
-```
-
-### ⚡ Standard Mode
-Concise execution - just do it right.
-
-```
-1. Execute
-2. Verify
-3. Report done
-```
-
-### 🔨 Build Mode
-Iterative development with user feedback.
-
-```
-1. Build core
-2. Show progress
-3. Get feedback
-4. Fix/iterate
-5. Verify
-```
-
-### 🎨 Design Mode
-Bold, unique UI/UX without AI slop.
-
-```
-1. Ask questions
-2. Find context
-3. Create 3+ options
-4. Show early
-5. Refine
-```
-
-## 🚀 Quick Start
+## Installation
 
 ```bash
-# Install
-npm install -g superagent
-
-# Think about a task
-superagent think "build a dashboard" --mode planning
-
-# Remember something
-superagent remember "User prefers dark mode"
+npm install superagent
 ```
 
-## 📦 API Usage
+## Usage
 
 ```typescript
-import { SuperAgent, AgentMode } from 'superagent';
+import { SuperAgent } from 'superagent';
 
-const agent = new SuperAgent({ 
-  name: 'MyAgent', 
+const agent = new SuperAgent({
   model: 'minimax',
-  verbose: true 
+  mode: 'planning'
 });
 
-// Set mode
-agent.setMode('planning');
-
-// Think
-const result = await agent.think("build a REST API");
-
-// Remember
-agent.remember("Use TypeScript for this project");
-
-// Recall memory
-const memory = agent.recall();
+await agent.initialize();
+const result = await agent.run('Build a REST API for a todo app');
+console.log(result);
 ```
 
-## 🎨 Design Rules (No AI Slop!)
+## CLI
 
-**NEVER:**
-- ❌ Inter, Roboto, Arial, Space Grotesk
-- ❌ Purple gradients on white
-- ❌ Cookie-cutter layouts
+```bash
+npx superagent "Build a React component"
+```
 
-**ALWAYS:**
-- ✅ Unique typography
-- ✅ Bold colors with CSS variables
-- ✅ Unexpected layouts
-- ✅ Motion for impact
+## Architecture
 
-## 🤝 Contributing
+```
+┌─────────────────────────────────────┐
+│           SuperAgent                │
+├─────────────────────────────────────┤
+│  Planner  │  Executor  │  Memory    │
+│  Designer │  Builder   │  Monitor   │
+└─────────────────────────────────────┘
+```
 
-Pull requests welcome!
+## Modes
 
-## 📜 License
+| Mode | Description |
+|------|-------------|
+| `planning` | Analyze and plan without execution |
+| `standard` | Full execution with self-correction |
+| `design` | Creative solutions and patterns |
+| `build` | Code generation focused |
+
+## License
 
 MIT
